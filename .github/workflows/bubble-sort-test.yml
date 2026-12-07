@@ -1,0 +1,19 @@
+name: Bubble Sort Tests
+
+on:
+  push:
+    branches: [feat/bubble-sort]
+  pull_request:
+
+jobs:
+  bubble-sort-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+      - name: Run BubbleSortTest
+        run: mvn -B test -Dtest=BubbleSortTest
